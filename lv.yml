@@ -1,0 +1,41 @@
+---
+- name: Configure LOgical volume on nodes
+  hosts: all
+  tasks:
+    - name: Create logical volume
+      block:
+        - name: Confirm if research VG exists
+          ansible.builtin.debug:
+            msg: " Research VG is not defined "
+          when: ansible_lvm.vgs.research is not defined
+        - name: Create LV of size 1500m
+          community.general.lvol:
+            vg: research
+            lv: data
+            size: 1500m
+          when: ansible_lvm.vgs.research is  defined
+      rescue:
+        - name: Cannot create LV of size 1500m
+          ansible.builtin.debug:
+            msg: " Could not create a logical volume of that size. Using 800Mib instead "
+        - name: Create LV of size 800m
+          community.general.lvol:
+            vg: research
+            lv: data
+            size: 800m
+          when: ansible_lvm.vgs.research is  defined
+      always:
+        - name: Create filesystem ext4
+          community.general.filesystem:
+            fstype: ext4
+            dev: /dev/research/data
+          when: ansible_lvm.vgs.research is  defined
+
+
+
+
+
+
+
+
+

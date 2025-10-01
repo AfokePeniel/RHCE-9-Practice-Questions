@@ -1,0 +1,47 @@
+---
+- name: Create users and groups
+  hosts: dev,test
+  vars_files:
+    - user_list.yml
+    - vault.yml
+  tasks:
+    - name: Create group
+      ansible.builtin.group:
+        name: opsdev
+        state: present
+    - name: Create users
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        groups: opsdev
+        password: "{{ pw_developer | password_hash('sha512') }}"
+        password_expire_max: "{{ item.password_expire_max }}"
+        append: yes
+        state: present
+      when: item.job == "developer"
+      loop: "{{ users }}"
+
+
+- name: Create users and groups
+  hosts: prod
+  vars_files:
+    - user_list.yml
+    - vault.yml
+  tasks:
+    - name: Create group
+      ansible.builtin.group:
+        name: opsmgr
+        state: present
+    - name: Create users
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        groups: opsmgr
+        password: "{{ pw_manager | password_hash('sha512') }}"
+        password_expire_max: "{{ item.password_expire_max }}"
+        append: yes
+        state: present
+      when: item.job == "manager"
+      loop: "{{ users }}"
+
+
+
+

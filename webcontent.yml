@@ -1,0 +1,35 @@
+---
+- name: Configure webcontent
+  hosts: dev
+  tasks:
+    - name: Create group
+      ansible.builtin.group:
+        name: devops
+        state: present
+    - name: CReate directory
+      ansible.builtin.file:
+        path: /devweb
+        state: directory
+        mode: '2755'
+        group: devops
+        owner: root
+        setype: httpd_sys_content_t
+    - name: Create index file
+      ansible.builtin.copy:
+        content: |
+          Development
+        dest: /devweb/index.html
+        mode: '0644'
+        group: devops
+        owner: root
+        setype: httpd_sys_content_t
+    - name: Configure symlink
+      ansible.builtin.file:
+        src: /devweb
+        dest: /var/www/html/devweb
+        state: link
+        force: yes
+
+
+
+

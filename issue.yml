@@ -1,0 +1,30 @@
+---
+- name: Replace /etc/issue file
+  hosts: all
+  tasks:
+    - name: Set /etc/issue for dev group
+      ansible.builtin.copy:
+        content: "Development"
+        dest: /etc/issue
+        owner: root
+        group: root
+        mode: '0644'
+      when: "'dev' in group_names"
+
+    - name: Set /etc/issue for test group
+      ansible.builtin.copy:
+        content: "Test"
+        dest: /etc/issue
+        owner: root
+        group: root
+        mode: '0644'
+      when: "'test' in group_names"
+
+    - name: Set /etc/issue for prod group
+      ansible.builtin.copy:
+        content: "Production"
+        dest: /etc/issue
+        owner: root
+        group: root
+        mode: '0644'
+      when: "'prod' in group_names"   

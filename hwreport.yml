@@ -1,0 +1,30 @@
+---
+- name: configure hardware report
+  hosts: all
+  tasks:
+    - name: Download url
+      ansible.builtin.get_url:
+        url: https://raw.githubusercontent.com/RedHatRanger/RHCE9Vagrant/main/rhce-practice-questions/golden_files/hwreport.txt
+        dest: /root/hwreport.txt
+        mode: '0644'
+        owner: root
+        group: root
+    - name: COnfigure report
+      ansible.builtin.replace:
+        path: /root/hwreport.txt
+        regexp: "{{ item.oldinfo }}"
+        replace: "{{ item.newinfo }}"
+      loop:
+        - oldinfo: "inventoryhostname"
+          newinfo: "{{ ansible_hostname | default('NONE') }}"
+        - oldinfo: "memory_in_MB"
+          newinfo: "{{ ansible_memory_mb.real.total | default('NONE') }}"
+        - oldinfo: "BIOS_version"
+          newinfo: "{{ ansible_bios_version | default('NONE') }}"
+        - oldinfo: "disk_sda_size"
+          newinfo: "{{ ansible_devices.sda.size | default('NONE') }}"
+        - oldinfo: "disk_sdb_size"
+          newinfo: "{{ ansible_devices.sdb.size | default('NONE') }}"
+
+
+

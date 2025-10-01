@@ -1,0 +1,24 @@
+---
+- name: Install packages
+  hosts: dev,test
+  tasks:
+    - name: Install multiple packages
+      ansible.builtin.yum:
+        name:
+          - php
+          - mariadb
+        state: present
+    
+- name: Install Dev tools and Update node
+  hosts: dev
+  tasks:
+    - name: Install Dev tools
+      ansible.builtin.yum:
+        name: "@Development tools"
+        state: present
+
+    - name: Upgrade all packages
+      ansible.builtin.yum:
+        name: '*'
+        state: latest
+      

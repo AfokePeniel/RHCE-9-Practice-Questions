@@ -1,0 +1,9 @@
+- name: Manage timesync on nodes
+  hosts: all
+  vars:
+    timesync_ntp_servers:
+      - hostname: classroom.lab.example.com
+        iburst: true
+  roles:
+    - redhat.rhel_system_roles.timesync
+

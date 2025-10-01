@@ -1,0 +1,10 @@
+---
+- name: Configure phpinfo role
+  hosts: webservers
+  roles:
+    - phpinfo
+
+- name: Configure balancer role
+  hosts: balancers
+  roles:
+    - balancer

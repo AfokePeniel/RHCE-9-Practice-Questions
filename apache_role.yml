@@ -1,0 +1,7 @@
+---
+- name: Configure apache role
+  hosts: dev
+  roles:
+    - apache
+
+

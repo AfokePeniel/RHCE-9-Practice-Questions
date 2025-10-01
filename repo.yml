@@ -1,0 +1,22 @@
+---
+- name: Configure repo
+  hosts: all
+  tasks:
+    - name: Configure baseos
+      ansible.builtin.yum_repository:
+        name: baseos-internal
+        description: Baseos Description
+        baseurl: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/os/
+        gpgcheck: yes
+        gpgkey: https://www.redhat.com/security/data/fd431d51.txt
+        enabled: yes
+    - name: Configure appstream
+      ansible.builtin.yum_repository:
+        name: appstream-internal
+        description: App Description
+        baseurl: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/appstream/os/
+        gpgcheck: yes
+        gpgkey: https://www.redhat.com/security/data/fd431d51.txt
+        enabled: yes
+
+

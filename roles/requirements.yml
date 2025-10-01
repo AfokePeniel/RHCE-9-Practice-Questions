@@ -1,0 +1,8 @@
+---
+roles:
+  - name: phpinfo
+    src: https://github.com/RedHatRanger/phpinfo.git
+  - name: balancer
+    src: https://github.com/RedHatRanger/balancer.git
+
+
