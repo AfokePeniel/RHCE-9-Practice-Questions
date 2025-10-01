@@ -10,7 +10,7 @@
       ansible.builtin.file:
         path: /devweb
         state: directory
-        mode: '2755'
+        mode: '2775'
         group: devops
         owner: root
         setype: httpd_sys_content_t
