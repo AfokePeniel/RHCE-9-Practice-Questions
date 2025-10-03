@@ -1,3 +1,25 @@
+There are two ways of installing collections. Either via a requirements.yml and installing with ansible-galaxy command fire or by using wget to download the zipped collection in a specified directory and installing it using ansible-galaxy command.
+
+
+QUESTION: INSTALL COLLECTIONS
+
+
+Option 1: Direct Download and Install
+Install collections directly from their tarball URLs:
+----> ansible-galaxy collection install https://galaxy.ansible.com/download/ansible-posix-2.0.0.tar.gz https://galaxy.ansible.com/download/community-general-11.1.0.tar.gz -p .
+NOTE:
+The -p . flag sets the install path to the current directory.
+What it does:
+* -p sets the install path
+* . is the current directory
+
+
+
+OPTION 2: Using requirements.yml to download and ansible-galaxy to install the collection
+
+- Create the requirements.yml file
+  - vi requirements.yml (see code below)
+*****************************************************************************
 ---
 collections:
   - name: ansible.posix
@@ -6,6 +28,13 @@ collections:
   - name: community.general
     src: https://galaxy.ansible.com/download/community-general-11.1.0.tar.gz
     version: 11.1.0
+*******************************************************************************  
 
+- Installing with rquirement file
+   - ansible-galaxy collection install -r requirements.yml -p .
 
-
+NOTE:
+The -p . flag sets the install path to the current directory.
+What it does:
+* -p sets the install path
+* . is the current directory
